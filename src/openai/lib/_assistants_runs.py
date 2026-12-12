@@ -11,6 +11,7 @@ from openai._types import NOT_GIVEN, Body, Omit, Query, Headers, NotGiven, omit,
 from openai._utils import is_given, path_template, maybe_transform
 from openai._streaming import Stream, AsyncStream
 from openai._base_client import make_request_options
+from openai.lib._polling import parse_poll_interval_ms
 from openai.lib.streaming import (
     AssistantEventHandler,
     AssistantEventHandlerT,
@@ -222,11 +223,7 @@ def runs_poll(
             return run
 
         if not is_given(poll_interval_ms):
-            from_header = response.headers.get("openai-poll-after-ms")
-            if from_header is not None:
-                poll_interval_ms = int(from_header)
-            else:
-                poll_interval_ms = 1000
+            poll_interval_ms = parse_poll_interval_ms(response.headers)
 
         self._sleep(poll_interval_ms / 1000)
 
@@ -587,11 +584,7 @@ async def async_runs_poll(
             return run
 
         if not is_given(poll_interval_ms):
-            from_header = response.headers.get("openai-poll-after-ms")
-            if from_header is not None:
-                poll_interval_ms = int(from_header)
-            else:
-                poll_interval_ms = 1000
+            poll_interval_ms = parse_poll_interval_ms(response.headers)
 
         await self._sleep(poll_interval_ms / 1000)
 
