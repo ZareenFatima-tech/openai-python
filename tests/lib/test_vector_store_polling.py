@@ -59,8 +59,14 @@ async def test_terminal_result(resource: PollResource) -> None:
 
 @pytest.mark.parametrize(
     ("interval", "headers", "seconds"),
-    [(omit, {}, 1.0), (omit, {"openai-poll-after-ms": "2000"}, 2.0), (250, {"openai-poll-after-ms": "2000"}, 0.25)],
-    ids=["default", "server-hint", "explicit"],
+    [
+        (omit, {}, 1.0),
+        (omit, {"openai-poll-after-ms": "2000"}, 2.0),
+        (250, {"openai-poll-after-ms": "2000"}, 0.25),
+        (omit, {"openai-poll-after-ms": "-1"}, 1.0),
+        (omit, {"openai-poll-after-ms": "1.5"}, 1.0),
+    ],
+    ids=["default", "server-hint", "explicit", "negative-hint", "non-integer-hint"],
 )
 async def test_poll_interval_and_headers(
     resource: PollResource, interval: int | Omit, headers: dict[str, str], seconds: float
