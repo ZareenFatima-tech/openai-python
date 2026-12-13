@@ -10,7 +10,7 @@ from openai.lib._polling import DEFAULT_POLL_INTERVAL_MS, MAX_POLL_INTERVAL_MS, 
     [
         ({}, DEFAULT_POLL_INTERVAL_MS),
         ({"openai-poll-after-ms": "2000"}, 2000),
-        ({"openai-poll-after-ms": "0"}, 0),
+        ({"openai-poll-after-ms": "0"}, DEFAULT_POLL_INTERVAL_MS),
         ({"openai-poll-after-ms": "-1"}, DEFAULT_POLL_INTERVAL_MS),
         ({"openai-poll-after-ms": "1.5"}, DEFAULT_POLL_INTERVAL_MS),
         ({"openai-poll-after-ms": "not-a-number"}, DEFAULT_POLL_INTERVAL_MS),
